@@ -4,14 +4,10 @@ require_once __DIR__ . '/gallery-config.php';
 $id = (string)($_GET['id'] ?? '');
 $size = (string)($_GET['size'] ?? 'thumb');
 
-if (!preg_match('/^[a-zA-Z0-9_-]+$/', $id)) {
+if (!preg_match('/^[a-zA-Z0-9_-]+$/', $id) ||
+    !in_array($size, ['thumb', 'preview'], true)) {
     http_response_code(400);
-    exit;
-}
-
-if (!in_array($size, ['thumb', 'preview'], true)) {
-    http_response_code(400);
-    exit;
+    exit('Invalid request.');
 }
 
 try {
@@ -19,91 +15,68 @@ try {
 
     if (!$photo) {
         http_response_code(404);
-        exit;
+        exit('Image not found.');
     }
 
-    // Thumbnail dimensions and cache file.
     $width = ($size === 'thumb') ? 320 : 1400;
+    $extension = gallery_extension($photo['type']);
 
-    $cacheFile = GALLERY_CACHE_DIR . '/'
-        . $id . '-' . $size . '.img';
+    $cacheFile = GALLERY_CACHE_DIR . '/' .
+        $id . '-' . $size . '.' . $extension;
 
-    // Check whether an existing cached file is a valid image.
-    $imageInfo = false;
+    // Check whether an existing cached image is actually valid.
+    $validCache = false;
 
     if (is_file($cacheFile) && filesize($cacheFile) > 0) {
-        $imageInfo = @getimagesize($cacheFile);
+        $info = @getimagesize($cacheFile);
+        $validCache = ($info !== false && !empty($info['mime']));
     }
 
-    // Remove invalid or incomplete cached files.
-    if (!$imageInfo) {
+    // Remove invalid cache and download it again.
+    if (!$validCache) {
         if (is_file($cacheFile)) {
             @unlink($cacheFile);
         }
 
-        $url = 'https://drive.google.com/thumbnail?id='
-            . rawurlencode($id)
-            . '&sz=w' . $width;
+        $url = 'https://drive.google.com/thumbnail?id=' .
+            rawurlencode($id) . '&sz=w' . $width;
 
-        $tempFile = $cacheFile . '.'
-            . bin2hex(random_bytes(6)) . '.tmp';
+        $tempFile = $cacheFile . '.' . uniqid('', true) . '.tmp';
 
         $result = gallery_drive_fetch($url, $tempFile);
 
-        if (
-            !$result['success'] ||
-            $result['status'] !== 200 ||
-            !str_starts_with($result['mime'], 'image/')
-        ) {
+        $info = ($result['success'] && $result['status'] === 200)
+            ? @getimagesize($tempFile)
+            : false;
+
+        if (!$info || empty($info['mime'])) {
             @unlink($tempFile);
             http_response_code(502);
-            exit('Image source unavailable.');
+            exit('Invalid image received from Google Drive.');
         }
 
-        // Verify actual image content, not just the HTTP MIME type.
-        $imageInfo = @getimagesize($tempFile);
-
-        if (
-            !$imageInfo ||
-            empty($imageInfo['mime']) ||
-            !str_starts_with($imageInfo['mime'], 'image/')
-        ) {
-            @unlink($tempFile);
-            http_response_code(502);
-            exit('Invalid image received.');
-        }
-
-        // Save the verified image into the cache.
         if (!@rename($tempFile, $cacheFile)) {
             @unlink($tempFile);
             http_response_code(500);
-            exit('Unable to save image cache.');
+            exit('Unable to save image.');
         }
     }
 
-    // Determine MIME type from the actual cached image.
-    $imageInfo = @getimagesize($cacheFile);
+    // Validate the final cached file before serving it.
+    $info = @getimagesize($cacheFile);
+    $fileSize = filesize($cacheFile);
 
-    if (!$imageInfo || empty($imageInfo['mime'])) {
+    if (!$info || !$fileSize) {
         @unlink($cacheFile);
         http_response_code(502);
         exit('Cached image is invalid.');
     }
 
-    $mime = $imageInfo['mime'];
-    $fileSize = filesize($cacheFile);
-
-    if ($fileSize === false || $fileSize === 0) {
-        http_response_code(502);
-        exit('Image file is empty.');
-    }
-
-    // Clear any accidental buffered output before sending image bytes.
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
 
-    header('Content-Type: ' . $mime);
+    header('Content-Type: ' . $info['mime']);
     header('Content-Length: ' . $fileSize);
     header('Cache-Control: public, max-age=2592000');
     header('X-Content-Type-Options: nosniff');
