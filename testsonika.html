@@ -1954,9 +1954,10 @@ function renderGallery() {
     preview.className = "aurelia-photo-preview";
 
     const image = document.createElement("img");
-    image.src = photo.preview;
-    image.alt = photo.name;
+    image.src = photo.thumbnail;
     image.loading = "lazy";
+    image.decoding = "async";
+    image.alt = photo.name;
 
     image.addEventListener("click", () => {
       openLightbox(index);
