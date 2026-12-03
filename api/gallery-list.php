@@ -8,21 +8,27 @@ header('Cache-Control: public, max-age=60');
 try {
     $photos = gallery_manifest();
 
+    // Detect the actual API directory.
+    $apiBase = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
+
+    if ($apiBase === '.' || $apiBase === '/') {
+        $apiBase = '';
+    }
+
     $result = [];
 
     foreach ($photos as $photo) {
         $id = rawurlencode($photo['id']);
-        $name = rawurlencode($photo['name']);
 
         $result[] = [
             'id' => $photo['id'],
             'name' => $photo['name'],
             'thumbnail' =>
-                'api/gallery-image.php?id=' . $id . '&size=thumb',
+                $apiBase . '/gallery-image.php?id=' . $id . '&size=thumb',
             'preview' =>
-                'api/gallery-image.php?id=' . $id . '&size=preview',
+                $apiBase . '/gallery-image.php?id=' . $id . '&size=preview',
             'download' =>
-                'api/gallery-download.php?id=' . $id
+                $apiBase . '/gallery-download.php?id=' . $id
         ];
     }
 
@@ -33,6 +39,8 @@ try {
     ]);
 
 } catch (Throwable $e) {
+    error_log('AURELIA gallery error: ' . $e->getMessage());
+
     http_response_code(503);
 
     echo json_encode([
