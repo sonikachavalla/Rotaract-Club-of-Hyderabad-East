@@ -1,6 +1,4 @@
-
 <?php
-declare(strict_types=1);
 
 const GALLERY_APPS_SCRIPT =
 'https://script.google.com/macros/s/AKfycbwuDTrPhD2DhMRLPYklVwGp_NlVmV7neAyPd9iHRLBf4ffxty04LwRN0kXYIZPeWO_MZQ/exec';
