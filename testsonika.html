@@ -1197,6 +1197,319 @@
         min-height: 700px;
     }
 }
+
+/* =========================================
+   AURELIA PHOTO GALLERY
+========================================= */
+
+.aurelia-gallery-section {
+    width: 100%;
+    padding: 65px 5%;
+    background: #f8f7fc;
+}
+
+.aurelia-gallery-inner {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.aurelia-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.aurelia-gallery-heading h2 {
+    margin: 10px 0;
+    font: 800 clamp(2rem, 4vw, 2.8rem) 'Poppins', sans-serif;
+    color: #252238;
+}
+
+.aurelia-gallery-heading .grad {
+    background: linear-gradient(135deg, #9F7AEA, #ED64A6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aurelia-gallery-heading p {
+    color: #777487;
+}
+
+.gallery-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    color: #777487;
+    font-size: .85rem;
+}
+
+/* Photo grid */
+
+.aurelia-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.aurelia-photo-card {
+    position: relative;
+    overflow: visible;
+    min-width: 0;
+    border-radius: 13px;
+    background: white;
+    border: 1px solid #eeeaf5;
+    box-shadow: 0 4px 15px rgba(0,0,0,.045);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.aurelia-photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+}
+
+.aurelia-photo-preview {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 13px 13px 0 0;
+    overflow: hidden;
+    background: #eeeaf5;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+}
+
+.aurelia-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.aurelia-photo-card:hover .aurelia-photo-preview img {
+    transform: scale(1.035);
+}
+
+.aurelia-photo-details {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+}
+
+.aurelia-photo-name {
+    min-width: 0;
+    overflow: hidden;
+    color: #29243b;
+    font: 600 .83rem 'Inter', sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gallery-menu-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.gallery-menu-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #555267;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.gallery-menu-button:hover {
+    background: #f1edfa;
+}
+
+.gallery-menu {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    right: 0;
+    bottom: 38px;
+    min-width: 155px;
+    padding: 6px;
+    border: 1px solid #eeeaf5;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.gallery-menu.open {
+    display: block;
+}
+
+.gallery-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #29243b;
+    font-size: .84rem;
+    text-decoration: none;
+}
+
+.gallery-menu a:hover {
+    background: #f5f0ff;
+    color: #8055d6;
+}
+
+.gallery-loading,
+.gallery-error {
+    padding: 50px 15px;
+    text-align: center;
+    color: #777487;
+}
+
+.gallery-error {
+    color: #c0395b;
+}
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.aurelia-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 13, 25, .97);
+    align-items: center;
+    justify-content: center;
+}
+
+.aurelia-lightbox.open {
+    display: flex;
+}
+
+.lightbox-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 25px;
+    background: rgba(0,0,0,.35);
+    color: white;
+}
+
+#lightboxFileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lightbox-actions a,
+.lightbox-actions button {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.lightbox-actions button {
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.lightbox-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    height: 85%;
+}
+
+.lightbox-image-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.lightbox-nav {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 55px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .aurelia-photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .aurelia-gallery-section {
+        padding: 45px 15px;
+    }
+
+    .aurelia-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .aurelia-photo-details {
+        padding: 8px;
+    }
+
+    .aurelia-photo-name {
+        font-size: .72rem;
+    }
+
+    .lightbox-header {
+        padding: 14px;
+    }
+
+    .lightbox-image-wrap {
+        width: 95%;
+        height: 75%;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+}
   </style>
 </head>
 
@@ -1395,18 +1708,66 @@
   </div>
 </section>
 
-<!-- GOOGLE DRIVE PHOTO GALLERY -->
-<section class="drive-gallery-section">
-    <div class="drive-gallery-container">
-        <iframe
-            src="https://drive.google.com/embeddedfolderview?id=1GOEHMU788McTNZIPEUYiRZ6xH90bfMXL#grid"
-            width="100%"
-            height="900"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
+<!-- AURELIA PHOTO GALLERY -->
+<section class="aurelia-gallery-section" id="aureliaGallery">
+
+    <div class="aurelia-gallery-inner">
+
+        <div class="aurelia-gallery-heading">
+            <span class="section-label">AURELIA · KAKATIYA</span>
+            <h2>Event <span class="grad">Memories</span></h2>
+            <p>Relive the moments, memories and celebrations of AURELIA.</p>
+        </div>
+
+        <div class="gallery-toolbar">
+            <span id="galleryPhotoCount">Loading photos...</span>
+        </div>
+
+        <div class="aurelia-photo-grid" id="aureliaPhotoGrid"></div>
+
+        <div class="gallery-loading" id="galleryLoading">
+            Loading your memories...
+        </div>
+
+        <div class="gallery-error" id="galleryError" hidden>
+            Unable to load photos. Please try again later.
+        </div>
+
     </div>
+
 </section>
+
+
+<!-- IMAGE PREVIEW LIGHTBOX -->
+<div class="aurelia-lightbox" id="aureliaLightbox" aria-hidden="true">
+
+    <div class="lightbox-header">
+        <span id="lightboxFileName"></span>
+
+        <div class="lightbox-actions">
+            <a id="lightboxDownload" href="#" target="_blank">
+                Download ↓
+            </a>
+
+            <button type="button" id="lightboxClose" aria-label="Close">
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+        ‹
+    </button>
+
+    <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="Event photo">
+    </div>
+
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+        ›
+    </button>
+
+</div>
 
 </main>
 
@@ -1525,84 +1886,182 @@
   window.addEventListener('resize', updateActiveSection);
   updateActiveSection();
 
+</script>
 
-/* =========================================
-   REGISTRATION COUNTDOWN
-========================================= */
+<script>
+const GALLERY_API =
+  "https://script.google.com/macros/s/AKfycbwuDTrPhD2DhMRLPYklVwGp_NlVmV7neAyPd9iHRLBf4ffxty04LwRN0kXYIZPeWO_MZQ/exec";
 
-document.addEventListener("DOMContentLoaded", function () {
+let galleryImages = [];
+let currentImageIndex = 0;
 
-    // Set the registration opening time in IST
-    const registrationStart = new Date("2026-11-17T12:00:00+05:30").getTime();
+const photoGrid = document.getElementById("aureliaPhotoGrid");
+const photoCount = document.getElementById("galleryPhotoCount");
+const loadingMessage = document.getElementById("galleryLoading");
+const errorMessage = document.getElementById("galleryError");
 
-    const countdown = document.getElementById("registrationCountdown");
-    const registrationOpen = document.getElementById("registrationOpen");
+const lightbox = document.getElementById("aureliaLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxFileName = document.getElementById("lightboxFileName");
+const lightboxDownload = document.getElementById("lightboxDownload");
 
-    const daysElement = document.getElementById("countDays");
-    const hoursElement = document.getElementById("countHours");
-    const minutesElement = document.getElementById("countMinutes");
-    const secondsElement = document.getElementById("countSeconds");
+function loadAureliaGallery() {
+  const callbackName = "handleAureliaGalleryResponse";
 
-    if (
-        !countdown || !registrationOpen ||
-        !daysElement || !hoursElement ||
-        !minutesElement || !secondsElement
-    ) {
-        console.error("Countdown elements are missing from the page.");
-        return;
+  window[callbackName] = function (data) {
+    delete window[callbackName];
+
+    if (!data || !data.success || !Array.isArray(data.images)) {
+      showGalleryError();
+      return;
     }
 
-    function updateRegistrationCountdown() {
+    galleryImages = data.images;
 
-        const difference = registrationStart - Date.now();
+    loadingMessage.hidden = true;
+    photoCount.textContent =
+      `${galleryImages.length} photos`;
 
-        if (difference <= 0) {
-            countdown.hidden = true;
-            registrationOpen.hidden = false;
-            return;
-        }
+    renderGallery();
+  };
 
-        countdown.hidden = false;
-        registrationOpen.hidden = true;
+  const script = document.createElement("script");
 
-        const days = Math.floor(difference / 86400000);
-        const hours = Math.floor((difference % 86400000) / 3600000);
-        const minutes = Math.floor((difference % 3600000) / 60000);
-        const seconds = Math.floor((difference % 60000) / 1000);
+  script.src =
+    `${GALLERY_API}?callback=${callbackName}`;
 
-        daysElement.textContent = String(days).padStart(2, "0");
-        hoursElement.textContent = String(hours).padStart(2, "0");
-        minutesElement.textContent = String(minutes).padStart(2, "0");
-        secondsElement.textContent = String(seconds).padStart(2, "0");
-    }
+  script.onerror = function () {
+    delete window[callbackName];
+    showGalleryError();
+  };
 
-    updateRegistrationCountdown();
+  document.body.appendChild(script);
+}
 
-    setInterval(updateRegistrationCountdown, 1000);
+function showGalleryError() {
+  loadingMessage.hidden = true;
+  errorMessage.hidden = false;
+}
 
+function renderGallery() {
+  photoGrid.innerHTML = "";
+
+  galleryImages.forEach((photo, index) => {
+    const card = document.createElement("div");
+    card.className = "aurelia-photo-card";
+
+    const preview = document.createElement("div");
+    preview.className = "aurelia-photo-preview";
+
+    const image = document.createElement("img");
+    image.src = photo.preview;
+    image.alt = photo.name;
+    image.loading = "lazy";
+
+    image.addEventListener("click", () => {
+      openLightbox(index);
+    });
+
+    preview.appendChild(image);
+
+    const details = document.createElement("div");
+    details.className = "aurelia-photo-details";
+
+    const fileName = document.createElement("span");
+    fileName.textContent = photo.name;
+
+    const menu = document.createElement("div");
+    menu.className = "gallery-menu";
+
+    const menuButton = document.createElement("button");
+    menuButton.type = "button";
+    menuButton.textContent = "⋮";
+    menuButton.setAttribute("aria-label", "Photo options");
+
+    const downloadLink = document.createElement("a");
+    downloadLink.href = photo.download;
+    downloadLink.textContent = "Download";
+    downloadLink.target = "_blank";
+    downloadLink.rel = "noopener";
+
+    downloadLink.hidden = true;
+
+    menuButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      downloadLink.hidden = !downloadLink.hidden;
+    });
+
+    menu.append(menuButton, downloadLink);
+    details.append(fileName, menu);
+
+    card.append(preview, details);
+    photoGrid.appendChild(card);
+  });
+}
+
+function openLightbox(index) {
+  currentImageIndex = index;
+  updateLightbox();
+
+  lightbox.classList.add("active");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function updateLightbox() {
+  const photo = galleryImages[currentImageIndex];
+
+  if (!photo) return;
+
+  lightboxImage.src = photo.preview;
+  lightboxImage.alt = photo.name;
+  lightboxFileName.textContent = photo.name;
+  lightboxDownload.href = photo.download;
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+function showNextImage() {
+  if (!galleryImages.length) return;
+
+  currentImageIndex =
+    (currentImageIndex + 1) % galleryImages.length;
+
+  updateLightbox();
+}
+
+function showPreviousImage() {
+  if (!galleryImages.length) return;
+
+  currentImageIndex =
+    (currentImageIndex - 1 + galleryImages.length) %
+    galleryImages.length;
+
+  updateLightbox();
+}
+
+document.getElementById("lightboxClose")
+  .addEventListener("click", closeLightbox);
+
+document.getElementById("lightboxNext")
+  .addEventListener("click", showNextImage);
+
+document.getElementById("lightboxPrev")
+  .addEventListener("click", showPreviousImage);
+
+document.addEventListener("keydown", (event) => {
+  if (!lightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowRight") showNextImage();
+  if (event.key === "ArrowLeft") showPreviousImage();
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  const slides = document.querySelectorAll(".zonal-slide");
-
-  if (!slides.length) return;
-
-  let currentSlide = 0;
-
-  function showNextSlide() {
-
-    slides[currentSlide].classList.remove("active");
-
-    currentSlide = (currentSlide + 1) % slides.length;
-
-    slides[currentSlide].classList.add("active");
-  }
-
-  // Change image every 4 seconds
-  setInterval(showNextSlide, 4000);
-
-});
+loadAureliaGallery();
 
 </script>
 </body>
