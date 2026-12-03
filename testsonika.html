@@ -1131,24 +1131,6 @@
         order: 1;
     }
 
-    /* Keep the countdown separate from the poster */
-    .registration-countdown {
-        position: relative;
-        margin: 24px 0 28px;
-        width: 100%;
-    }
-
-    .countdown-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-    }
-
-    .countdown-unit {
-        min-width: 0;
-    }
-
     /* Keep About the Event visible before the poster */
     .zonal-hero-actions {
         display: flex !important;
@@ -1182,97 +1164,38 @@
     }
 }
 
-/* Team grid */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 800px;
-  margin: 40px auto;
-}
+/* GOOGLE DRIVE GALLERY */
 
-.team-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    padding: 24px 18px;
-    min-height: 220px;
-
-    border-radius: 22px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-}
-
-.team-card img {
-    width: 95px;
-    height: 95px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 0 auto 12px;
-}
-
-.team-card h3 {
-    font-size: 18px;
-    margin: 0 0 8px;
-}
-
-.team-card p {
-    font-size: 15px;
-    margin: 0;
-}
-
-/* First two cards centered */
-.row-single {
-  grid-column: 1 / -1;
-  width: 45%;
-  justify-self: center;
-}
-.team-card:not(.row-single) {
-    width: 95%;
-    box-sizing: border-box;
-}
-
-/* 1. District Rotaract Chair */
-.team-card:nth-child(1) {
-    border-top: 4px solid #9575CD;
-}
-
-/* 2. District Rotaract Representative */
-.team-card:nth-child(2) {
-    border-top: 4px solid #F062A6;
-}
-
-/* 3. District Secretary – General */
-.team-card:nth-child(3) {
-    border-top: 4px solid #42A5F5;
-}
-
-/* 4. District Secretary – Avenues */
-.team-card:nth-child(4) {
-    border-top: 4px solid #26A69A;
-}
-
-/* 5. Zone Rotaract Representative */
-.team-card:nth-child(5) {
-    border-top: 4px solid #eab15c;
-}
-
-/* 6. Zone Rotaract Secretary */
-.team-card:nth-child(6) {
-    border-top: 4px solid #e86b69;
-}
-/* Mobile layout */
-@media (max-width: 650px) {
-  .team-grid {
-    grid-template-columns: 1fr;
-    padding: 0 16px;
-  }
-
-  .row-single {
+.drive-gallery-section {
     width: 100%;
-  }
+    padding: 40px 5%;
+    background: #f8f7fc;
+}
+
+.drive-gallery-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.drive-gallery-container iframe {
+    display: block;
+    width: 100%;
+    min-height: 900px;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .drive-gallery-section {
+        padding: 20px 12px;
+    }
+
+    .drive-gallery-container iframe {
+        min-height: 700px;
+    }
 }
   </style>
 </head>
@@ -1472,143 +1395,18 @@
   </div>
 </section>
 
-  <!-- Section navigation -->
-  <div class="zonal-nav-wrap">
-    <nav class="zonal-nav" aria-label="Zonal Meet sections">
-      <a href="#overview" class="active">Overview</a>
-      <!-- <a href="#clubs">Clubs</a> -->
-      <a href="#slabs">Slabs</a>
-     <!-- <a href="#agenda">Agenda</a>  -->
-    </nav>
-  </div>
-
-  <!-- Overview -->
-  <section class="zonal-section white" id="overview">
-    <div class="zonal-inner">
-      <div class="zonal-heading">
-        <span class="section-label">The Gathering</span>
-        <h2>Event <span class="grad">Overview</span></h2>
-        <p>A day to come together, connect and strengthen fellowship across Kakatiya Zone.</p>
-      </div>
-
-      <p class="zonal-about">
-        This Zonal Meet is not just about recognising and celebrating clubs for their exceptional projects and contributions in the first quarter; it is a day dedicated to creating memories, strengthening bonds, and celebrating the true spirit of Rotaract. From a well-dressed day centred around an exciting theme to electrifying performances, laughter, and the coming together of friendships, every moment is designed to make the experience special. It is not just also a token of appreciation from the District to its clubs, acknowledging their dedication and efforts but also the ZRR’s vision and efforts to give every Rotaractor an unforgettable experience, bringing everyone together to celebrate not just achievements, but the joy of fellowship, unity, and the beautiful spirit of Rotaract.
-      </p>
-
-      <div class="zonal-overview-grid">
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">📍</div>
-          <small>Venue</small>
-          <strong>G. Pulla Reddy College of Pharmacy, Mehdipatnam</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🗓️</div>
-          <small>Date & Time</small>
-          <strong>29 November <br> 8:00 AM</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🤝</div>
-          <small>Experience</small>
-          <strong>Fellowship</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🙌</div>
-          <small>Who can join?</small>
-          <strong>Rotaractors</strong>
-        </article>
-      </div>
+<!-- GOOGLE DRIVE PHOTO GALLERY -->
+<section class="drive-gallery-section">
+    <div class="drive-gallery-container">
+        <iframe
+            src="https://drive.google.com/embeddedfolderview?id=1GOEHMU788McTNZIPEUYiRZ6xH90bfMXL#grid"
+            width="100%"
+            height="900"
+            frameborder="0"
+            allowfullscreen>
+        </iframe>
     </div>
-  </section>
-
-  <!-- DISTRICT TEAM -->
-<section class="zonal-section white" id="district-team">
-
-  <div class="zonal-inner">
-
-    <div class="zonal-heading">
-      <span class="section-label">District 3150</span>
-      <h2>District <span class="grad">Team</span></h2>
-      <p>Meet the district and Kakatiya Zone leaders.</p>
-    </div>
-
-  <div class="team-grid">
-
-    <!-- Row 1 -->
-    <div class="team-card row-single">
-      <img src="images/drcc.png" alt="Dr. G S S Prakash">
-      <h3>Rtn. Dr. G S S Prakash</h3>
-      <p>District Rotaract Chair</p>
-    </div>
-    
-
-    <!-- Row 2 -->
-    <div class="team-card row-single">
-      <img src="images/sudheeshna.jpeg" alt="Sudheeshna Muthyapu">
-      <h3>Rtr. Sudheeshna Muthyapu</h3>
-      <p>District Rotaract Representative</p>
-    </div>
-
-    <!-- Row 3 -->
-    <div class="team-card">
-      <img src="images/bharath.jpeg" alt="Bharath Teja">
-      <h3>Rtr. Bharath Teja</h3>
-      <p>District Secretary – General</p>
-    </div>
-
-    <div class="team-card">
-      <img src="images/pranay.jpeg" alt="Sai Pranay">
-      <h3>Rtr. Sai Pranay</h3>
-      <p>District Secretary – Avenues</p>
-    </div>
-
-    <!-- Row 4 -->
-    <div class="team-card">
-      <img src="images/nandini.jpeg" alt="Nandini Mulley">
-      <h3>Rtr. Nandini Mulley</h3>
-      <p>Zone Rotaract Representative – Kakatiya</p>
-    </div>
-
-    <div class="team-card">
-      <img src="images/mohan.jpg" alt="Mohan Sai Bharath">
-      <h3>Rtr. Mohan Sai Bharath</h3>
-      <p>Zone Rotaract Secretary – Kakatiya</p>
-    </div>
-
-  </div>
 </section>
-
-
-  <!-- Slabs -->
-  <section class="zonal-section white" id="slabs">
-    <div class="zonal-inner">
-      <div class="zonal-heading">
-        <span class="section-label">Registration</span>
-        <h2>Registration <span class="grad">Slabs</span></h2>
-        <p>Choose the registration window that works for you.</p>
-      </div>
-
-      <div class="slab-grid">
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">01</div>
-          <h3>Slab 1</h3>
-          <p>Only for first 200 registrations</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹199</span>
-        </article>
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">02</div>
-          <h3>Slab 2</h3>
-          <p>Next 80 registrations</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹299</span>
-        </article>
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">03</div>
-          <h3>Slab 3</h3>
-          <p>Final registration slab</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹399</span>
-        </article>
-      </div>
-    </div>
-  </section>
 
 </main>
 
