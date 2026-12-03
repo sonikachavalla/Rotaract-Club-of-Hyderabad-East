@@ -1591,6 +1591,28 @@
         right: 5px;
     }
 }
+
+.gallery-load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto 10px;
+}
+
+.gallery-load-more {
+    padding: 13px 28px;
+    border: 1px solid rgba(159,122,234,.25);
+    border-radius: 999px;
+    background: white;
+    color: #7046C6;
+    font: 600 .9rem 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.gallery-load-more:hover {
+    background: #F7F2FF;
+    transform: translateY(-2px);
+}
   </style>
 </head>
 
@@ -1884,359 +1906,300 @@
   </div>
 </footer>
 
+
+
 <script>
-const GALLERY_API =
-  "https://script.google.com/macros/s/AKfycbwuDTrPhD2DhMRLPYklVwGp_NlVmV7neAyPd9iHRLBf4ffxty04LwRN0kXYIZPeWO_MZQ/exec";
+const API_BASE = "api";
 
 let galleryImages = [];
 let currentImageIndex = 0;
 
-const PHOTOS_PER_BATCH = 48;
-let visiblePhotoCount = PHOTOS_PER_BATCH;
+const INITIAL_PHOTOS = 12;
+const PHOTOS_PER_BATCH = 24;
 
-const photoGrid = document.getElementById("aureliaPhotoGrid");
-const photoCount = document.getElementById("galleryPhotoCount");
-const loadingMessage = document.getElementById("galleryLoading");
-const errorMessage = document.getElementById("galleryError");
+let visiblePhotoCount = INITIAL_PHOTOS;
 
-const lightbox = document.getElementById("aureliaLightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-const lightboxFileName = document.getElementById("lightboxFileName");
-const lightboxDownload = document.getElementById("lightboxDownload");
+const photoGrid =
+    document.getElementById("aureliaPhotoGrid");
 
-const lightboxClose = document.getElementById("lightboxClose");
-const lightboxNext = document.getElementById("lightboxNext");
-const lightboxPrev = document.getElementById("lightboxPrev");
+const photoCount =
+    document.getElementById("galleryPhotoCount");
+
+const loadingMessage =
+    document.getElementById("galleryLoading");
+
+const errorMessage =
+    document.getElementById("galleryError");
+
+const lightbox =
+    document.getElementById("aureliaLightbox");
+
+const lightboxImage =
+    document.getElementById("lightboxImage");
+
+const lightboxFileName =
+    document.getElementById("lightboxFileName");
+
+const lightboxDownload =
+    document.getElementById("lightboxDownload");
 
 
-/* =========================================
-   LOAD GALLERY
-========================================= */
+/* LOAD PHOTO LIST */
 
-function loadAureliaGallery() {
+async function loadAureliaGallery() {
+    try {
+        const response = await fetch(
+            `${API_BASE}/gallery-list.php`,
+            { cache: "no-store" }
+        );
 
-    const callbackName = "handleAureliaGalleryResponse";
+        if (!response.ok) {
+            throw new Error("Gallery request failed");
+        }
 
-    window[callbackName] = function(data) {
+        const data = await response.json();
 
-        delete window[callbackName];
-
-        if (
-            !data ||
-            !data.success ||
-            !Array.isArray(data.images)
-        ) {
-            showGalleryError();
-            return;
+        if (!data.success || !Array.isArray(data.images)) {
+            throw new Error("Invalid gallery response");
         }
 
         galleryImages = data.images;
 
+        photoCount.textContent =
+            `${data.total} photos`;
+
         loadingMessage.hidden = true;
 
-        photoCount.textContent =
-            `${galleryImages.length} photos`;
-
         visiblePhotoCount = Math.min(
-            PHOTOS_PER_BATCH,
+            INITIAL_PHOTOS,
             galleryImages.length
         );
 
         renderGallery();
-    };
 
+    } catch (error) {
+        console.error("Gallery error:", error);
 
-    const script = document.createElement("script");
-
-    script.src =
-        `${GALLERY_API}?callback=${callbackName}`;
-
-    script.onerror = function() {
-
-        delete window[callbackName];
-
-        showGalleryError();
-    };
-
-    document.body.appendChild(script);
+        loadingMessage.hidden = true;
+        errorMessage.hidden = false;
+    }
 }
 
 
-/* =========================================
-   ERROR
-========================================= */
-
-function showGalleryError() {
-
-    loadingMessage.hidden = true;
-
-    errorMessage.hidden = false;
-}
-
-
-/* =========================================
-   RENDER GALLERY
-========================================= */
+/* RENDER PHOTO CARDS */
 
 function renderGallery() {
-
     photoGrid.innerHTML = "";
-
 
     const photosToShow =
         galleryImages.slice(0, visiblePhotoCount);
 
-
     photosToShow.forEach((photo, index) => {
 
-        const card =
-            document.createElement("div");
+        const card = document.createElement("div");
+        card.className = "aurelia-photo-card";
 
-        card.className =
-            "aurelia-photo-card";
+        const preview = document.createElement("div");
+        preview.className = "aurelia-photo-preview";
 
+        const image = document.createElement("img");
 
-        /* IMAGE */
-
-        const preview =
-            document.createElement("div");
-
-        preview.className =
-            "aurelia-photo-preview";
-
-
-        const image =
-            document.createElement("img");
-
-        image.src = photo.thumbnail || photo.preview;
-
+        image.src = photo.thumbnail;
         image.alt = photo.name;
-
-        image.loading = "lazy";
-
+        image.loading = index < 4 ? "eager" : "lazy";
         image.decoding = "async";
 
-        image.fetchPriority = "low";
-        image.addEventListener("click", function() {
+        if (index < 4) {
+            image.fetchPriority = "high";
+        }
 
+        image.addEventListener("click", () => {
             openLightbox(index);
-
         });
-
 
         preview.appendChild(image);
 
+        const details = document.createElement("div");
+        details.className = "aurelia-photo-details";
 
-        /* DETAILS */
+        const fileName = document.createElement("span");
+        fileName.className = "aurelia-photo-name";
+        fileName.textContent = photo.name;
 
-        const details =
-            document.createElement("div");
+        const menuWrap = document.createElement("div");
+        menuWrap.className = "gallery-menu-wrap";
 
-        details.className =
-            "aurelia-photo-details";
-
-
-        const fileName =
-            document.createElement("span");
-
-        fileName.className =
-            "aurelia-photo-name";
-
-        fileName.textContent =
-            photo.name;
-
-
-        /* MENU */
-
-        const menuWrap =
-            document.createElement("div");
-
-        menuWrap.className =
-            "gallery-menu-wrap";
-
-
-        const menuButton =
-            document.createElement("button");
-
+        const menuButton = document.createElement("button");
         menuButton.type = "button";
-
-        menuButton.className =
-            "gallery-menu-button";
-
+        menuButton.className = "gallery-menu-button";
         menuButton.textContent = "⋮";
+        menuButton.setAttribute("aria-label", "Photo options");
 
-        menuButton.setAttribute(
-            "aria-label",
-            "Photo options"
-        );
+        const menu = document.createElement("div");
+        menu.className = "gallery-menu";
 
-
-        const menu =
-            document.createElement("div");
-
-        menu.className =
-            "gallery-menu";
-
-
-        const downloadLink =
-            document.createElement("a");
-
-        downloadLink.href =
-            photo.download;
-
-        downloadLink.textContent =
-            "Download";
-
-
-        downloadLink.target =
-            "_blank";
-
-        downloadLink.rel =
-            "noopener noreferrer";
-
+        const downloadLink = document.createElement("a");
+        downloadLink.href = photo.download;
+        downloadLink.textContent = "Download";
+        downloadLink.setAttribute("download", photo.name);
 
         menu.appendChild(downloadLink);
 
+        menuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
 
-        menuButton.addEventListener(
-            "click",
-            function(event) {
+            document
+                .querySelectorAll(".gallery-menu.open")
+                .forEach(openMenu => {
+                    if (openMenu !== menu) {
+                        openMenu.classList.remove("open");
+                    }
+                });
 
-                event.stopPropagation();
+            menu.classList.toggle("open");
+        });
 
-                document
-                    .querySelectorAll(".gallery-menu.open")
-                    .forEach(function(openMenu) {
+        menuWrap.append(menuButton, menu);
 
-                        if (openMenu !== menu) {
-                            openMenu.classList.remove("open");
-                        }
+        details.append(fileName, menuWrap);
 
-                    });
-
-                menu.classList.toggle("open");
-            }
-        );
-
-
-        menuWrap.appendChild(menuButton);
-
-        menuWrap.appendChild(menu);
-
-
-        details.appendChild(fileName);
-
-        details.appendChild(menuWrap);
-
-
-        card.appendChild(preview);
-
-        card.appendChild(details);
-
+        card.append(preview, details);
 
         photoGrid.appendChild(card);
-
     });
-
 
     updateLoadMoreButton();
 }
 
 
-/* =========================================
-   LOAD MORE BUTTON
-========================================= */
+/* LOAD MORE */
 
 function updateLoadMoreButton() {
 
-    let loadMoreWrap =
-        document.getElementById(
-            "galleryLoadMoreWrap"
-        );
+    let wrapper =
+        document.getElementById("galleryLoadMoreWrap");
 
+    if (!wrapper) {
+        wrapper = document.createElement("div");
+        wrapper.id = "galleryLoadMoreWrap";
+        wrapper.className = "gallery-load-more-wrap";
 
-    if (!loadMoreWrap) {
-
-        loadMoreWrap =
-            document.createElement("div");
-
-        loadMoreWrap.id =
-            "galleryLoadMoreWrap";
-
-        loadMoreWrap.className =
-            "gallery-load-more-wrap";
-
-        photoGrid.parentNode.appendChild(
-            loadMoreWrap
-        );
+        photoGrid.parentNode.appendChild(wrapper);
     }
 
+    wrapper.innerHTML = "";
 
-    loadMoreWrap.innerHTML = "";
-
-
-    if (
-        visiblePhotoCount >=
-        galleryImages.length
-    ) {
+    if (visiblePhotoCount >= galleryImages.length) {
         return;
     }
 
-
-    const remaining =
-        galleryImages.length -
-        visiblePhotoCount;
-
-
-    const button =
-        document.createElement("button");
+    const button = document.createElement("button");
 
     button.type = "button";
-
-    button.className =
-        "gallery-load-more";
+    button.className = "gallery-load-more";
 
     button.textContent =
         `Load More Photos (${Math.min(
             PHOTOS_PER_BATCH,
-            remaining
+            galleryImages.length - visiblePhotoCount
         )})`;
 
+    button.addEventListener("click", () => {
 
-    button.addEventListener(
-        "click",
-        function() {
+        const oldCount = visiblePhotoCount;
 
-            visiblePhotoCount =
-                Math.min(
-                    visiblePhotoCount +
-                    PHOTOS_PER_BATCH,
-                    galleryImages.length
-                );
+        visiblePhotoCount = Math.min(
+            visiblePhotoCount + PHOTOS_PER_BATCH,
+            galleryImages.length
+        );
 
-            renderGallery();
+        // Append only the new cards.
+        appendNewPhotos(oldCount, visiblePhotoCount);
 
-            setTimeout(function() {
+        updateLoadMoreButton();
+    });
 
-                loadMoreWrap.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-
-            }, 50);
-
-        }
-    );
-
-
-    loadMoreWrap.appendChild(button);
+    wrapper.appendChild(button);
 }
 
 
+/* APPEND ONLY NEW PHOTOS */
 
-/* =========================================
-   OPEN LIGHTBOX
-========================================= */
+function appendNewPhotos(start, end) {
+
+    for (let index = start; index < end; index++) {
+
+        const photo = galleryImages[index];
+
+        const card = document.createElement("div");
+        card.className = "aurelia-photo-card";
+
+        const preview = document.createElement("div");
+        preview.className = "aurelia-photo-preview";
+
+        const image = document.createElement("img");
+
+        image.src = photo.thumbnail;
+        image.alt = photo.name;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        image.addEventListener("click", () => {
+            openLightbox(index);
+        });
+
+        preview.appendChild(image);
+
+        const details = document.createElement("div");
+        details.className = "aurelia-photo-details";
+
+        const fileName = document.createElement("span");
+        fileName.className = "aurelia-photo-name";
+        fileName.textContent = photo.name;
+
+        const menuWrap = document.createElement("div");
+        menuWrap.className = "gallery-menu-wrap";
+
+        const menuButton = document.createElement("button");
+        menuButton.type = "button";
+        menuButton.className = "gallery-menu-button";
+        menuButton.textContent = "⋮";
+        menuButton.setAttribute("aria-label", "Photo options");
+
+        const menu = document.createElement("div");
+        menu.className = "gallery-menu";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = photo.download;
+        downloadLink.textContent = "Download";
+        downloadLink.setAttribute("download", photo.name);
+
+        menu.appendChild(downloadLink);
+
+        menuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            document
+                .querySelectorAll(".gallery-menu.open")
+                .forEach(openMenu => {
+                    if (openMenu !== menu) {
+                        openMenu.classList.remove("open");
+                    }
+                });
+
+            menu.classList.toggle("open");
+        });
+
+        menuWrap.append(menuButton, menu);
+        details.append(fileName, menuWrap);
+
+        card.append(preview, details);
+        photoGrid.appendChild(card);
+    }
+}
+
+
+/* IMAGE PREVIEW */
 
 function openLightbox(index) {
 
@@ -2244,273 +2207,114 @@ function openLightbox(index) {
 
     updateLightbox();
 
-
-    /* IMPORTANT:
-       CSS uses .open */
     lightbox.classList.add("open");
 
-    lightbox.setAttribute(
-        "aria-hidden",
-        "false"
-    );
+    lightbox.setAttribute("aria-hidden", "false");
 
-
-    document.body.style.overflow =
-        "hidden";
+    document.body.style.overflow = "hidden";
 }
 
-
-/* =========================================
-   UPDATE LIGHTBOX
-========================================= */
 
 function updateLightbox() {
 
-    const photo =
-        galleryImages[currentImageIndex];
+    const photo = galleryImages[currentImageIndex];
 
+    if (!photo) return;
 
-    if (!photo) {
-        return;
-    }
+    lightboxImage.src = photo.preview;
+    lightboxImage.alt = photo.name;
 
+    lightboxFileName.textContent = photo.name;
 
-    lightboxImage.src =
-        photo.preview || photo.thumbnail;
+    lightboxDownload.href = photo.download;
 
-    lightboxImage.alt =
-        photo.name;
-
-
-    lightboxFileName.textContent =
-        photo.name;
-
-
-    lightboxDownload.href =
-        photo.download;
-
-
-    /* Disable buttons when only one image */
-
-    if (galleryImages.length <= 1) {
-
-        lightboxPrev.style.display =
-            "none";
-
-        lightboxNext.style.display =
-            "none";
-
-    } else {
-
-        lightboxPrev.style.display =
-            "flex";
-
-        lightboxNext.style.display =
-            "flex";
-    }
+    lightboxDownload.setAttribute(
+        "download",
+        photo.name
+    );
 }
 
-
-/* =========================================
-   CLOSE LIGHTBOX
-========================================= */
 
 function closeLightbox() {
 
     lightbox.classList.remove("open");
 
-    lightbox.setAttribute(
-        "aria-hidden",
-        "true"
-    );
+    lightbox.setAttribute("aria-hidden", "true");
 
+    document.body.style.overflow = "";
 
-    document.body.style.overflow =
-        "";
-
-
-    /*
-       Clear image after closing so the
-       large preview is not kept in memory.
-    */
-
-    setTimeout(function() {
-
-        if (
-            !lightbox.classList.contains("open")
-        ) {
-            lightboxImage.src = "";
-        }
-
-    }, 200);
+    lightboxImage.removeAttribute("src");
 }
 
 
-/* =========================================
-   NEXT IMAGE
-========================================= */
+/* NEXT / PREVIOUS */
 
 function showNextImage() {
 
-    if (!galleryImages.length) {
-        return;
-    }
-
+    if (!galleryImages.length) return;
 
     currentImageIndex =
-        (currentImageIndex + 1) %
-        galleryImages.length;
-
+        (currentImageIndex + 1) % galleryImages.length;
 
     updateLightbox();
 }
 
-
-/* =========================================
-   PREVIOUS IMAGE
-========================================= */
 
 function showPreviousImage() {
 
-    if (!galleryImages.length) {
-        return;
-    }
-
+    if (!galleryImages.length) return;
 
     currentImageIndex =
-        (
-            currentImageIndex -
-            1 +
-            galleryImages.length
-        ) %
+        (currentImageIndex - 1 + galleryImages.length) %
         galleryImages.length;
-
 
     updateLightbox();
 }
 
 
-/* =========================================
-   CLOSE MENU WHEN CLICKING ELSEWHERE
-========================================= */
+/* CONTROLS */
 
-document.addEventListener(
-    "click",
-    function() {
+document.getElementById("lightboxClose")
+    .addEventListener("click", closeLightbox);
 
-        document
-            .querySelectorAll(".gallery-menu.open")
-            .forEach(function(menu) {
+document.getElementById("lightboxNext")
+    .addEventListener("click", showNextImage);
 
-                menu.classList.remove("open");
+document.getElementById("lightboxPrev")
+    .addEventListener("click", showPreviousImage);
 
-            });
+document.addEventListener("click", () => {
+    document
+        .querySelectorAll(".gallery-menu.open")
+        .forEach(menu => menu.classList.remove("open"));
+});
 
+lightbox.addEventListener("click", event => {
+    if (
+        event.target === lightbox ||
+        event.target.classList.contains("lightbox-image-wrap")
+    ) {
+        closeLightbox();
     }
-);
+});
+
+document.addEventListener("keydown", event => {
+
+    if (!lightbox.classList.contains("open")) return;
+
+    if (event.key === "Escape") closeLightbox();
+
+    if (event.key === "ArrowRight") showNextImage();
+
+    if (event.key === "ArrowLeft") showPreviousImage();
+});
 
 
-/* =========================================
-   LIGHTBOX CONTROLS
-========================================= */
-
-lightboxClose.addEventListener(
-    "click",
-    closeLightbox
-);
-
-
-lightboxNext.addEventListener(
-    "click",
-    function(event) {
-
-        event.stopPropagation();
-
-        showNextImage();
-
-    }
-);
-
-
-lightboxPrev.addEventListener(
-    "click",
-    function(event) {
-
-        event.stopPropagation();
-
-        showPreviousImage();
-
-    }
-);
-
-
-/* =========================================
-   CLICK OUTSIDE IMAGE TO CLOSE
-========================================= */
-
-lightbox.addEventListener(
-    "click",
-    function(event) {
-
-        if (
-            event.target === lightbox ||
-            event.target ===
-            document.querySelector(
-                ".lightbox-image-wrap"
-            )
-        ) {
-            closeLightbox();
-        }
-
-    }
-);
-
-
-/* =========================================
-   KEYBOARD CONTROLS
-========================================= */
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (
-            !lightbox.classList.contains("open")
-        ) {
-            return;
-        }
-
-
-        if (event.key === "Escape") {
-
-            closeLightbox();
-
-        }
-
-
-        if (event.key === "ArrowRight") {
-
-            showNextImage();
-
-        }
-
-
-        if (event.key === "ArrowLeft") {
-
-            showPreviousImage();
-
-        }
-
-    }
-);
-
-
-/* =========================================
-   LOAD
-========================================= */
+/* START */
 
 loadAureliaGallery();
 
 </script>
+
 </body>
 </html>
