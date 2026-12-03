@@ -78,7 +78,7 @@ try {
 
     header('Content-Type: ' . $info['mime']);
     header('Content-Length: ' . $fileSize);
-    header('Cache-Control: public, max-age=2592000');
+    header('Cache-Control: public, max-age=300, must-revalidate');
     header('X-Content-Type-Options: nosniff');
 
     readfile($cacheFile);
