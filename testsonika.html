@@ -2016,7 +2016,7 @@ function renderGallery() {
 
         image.decoding = "async";
 
-
+        image.fetchPriority = "low";
         image.addEventListener("click", function() {
 
             openLightbox(index);
