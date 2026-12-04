@@ -225,158 +225,6 @@
       overflow-wrap: anywhere;
     }
 
-    /* Clubs table */
-    .clubs-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin: 0 0 16px;
-    }
-    .clubs-count { color: var(--text-muted, #777487); font-size: .88rem; }
-    .clubs-search {
-      width: min(100%, 320px);
-      padding: 12px 15px;
-      border: 1px solid rgba(159,122,234,.22);
-      border-radius: 12px;
-      outline: none;
-      background: #fff;
-      color: var(--text-dark, #252238);
-      font: 400 .9rem 'Inter', sans-serif;
-    }
-    .clubs-search:focus { border-color: var(--purple, #9F7AEA); box-shadow: 0 0 0 3px rgba(159,122,234,.12); }
-    .clubs-table-wrap {
-      overflow-x: auto;
-      border: 1px solid rgba(159,122,234,.14);
-      border-radius: 18px;
-      background: #fff;
-      box-shadow: 0 5px 22px rgba(0,0,0,.045);
-    }
-    .clubs-table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    .clubs-table th {
-      padding: 16px 20px;
-      background: linear-gradient(135deg, #7C3AED, #ED64A6);
-      color: #fff;
-      text-align: left;
-      font: 700 .78rem 'Poppins', sans-serif;
-      letter-spacing: .03em;
-    }
-    .clubs-table td {
-      padding: 13px 20px;
-      border-bottom: 1px solid rgba(159,122,234,.10);
-      color: var(--text-mid, #555267);
-      font-size: .87rem;
-      line-height: 1.5;
-    }
-    .clubs-table tbody tr:last-child td { border-bottom: 0; }
-    .clubs-table tbody tr:hover { background: #FAF8FF; }
-    .clubs-table td:first-child { width: 75px; color: var(--text-muted, #777487); }
-    .clubs-table td:last-child { width: 135px; font-weight: 700; color: var(--purple-dark, #6B46C1); font-variant-numeric: tabular-nums; }
-    .clubs-table-empty { padding: 22px; text-align: center; color: var(--text-muted, #777487); }
-
-    /* Slabs */
-    .slab-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .zonal-slab-card {
-      position: relative;
-      overflow: hidden;
-      padding: 30px 25px;
-      border: 1px solid rgba(159,122,234,.14);
-      border-radius: 20px;
-      background: #fff;
-      box-shadow: 0 5px 22px rgba(0,0,0,.045);
-      text-align: center;
-    }
-    .zonal-slab-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 4px;
-      background: linear-gradient(90deg, #9F7AEA, #ED64A6);
-    }
-    .zonal-slab-card:nth-child(2)::before { background: linear-gradient(90deg, #4299E1, #63B3ED); }
-    .zonal-slab-card:nth-child(3)::before { background: linear-gradient(90deg, #48BB78, #68D391); }
-    .zonal-slab-number {
-      display: inline-grid;
-      place-items: center;
-      width: 52px; height: 52px;
-      margin-bottom: 17px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #EDE9FE, #FDF2F8);
-      color: #7447C7;
-      font: 800 1.05rem 'Poppins', sans-serif;
-    }
-    .zonal-slab-card:nth-child(2) .zonal-slab-number { background: #EBF5FF; color: #2875B8; }
-    .zonal-slab-card:nth-child(3) .zonal-slab-number { background: #E9F9EF; color: #27834B; }
-    .zonal-slab-card h3 { margin: 0 0 9px; color: var(--text-dark, #252238); font: 700 1.12rem 'Poppins', sans-serif; }
-    .zonal-slab-card p { margin: 0; color: var(--text-muted, #777487); font-size: .84rem; }
-    .slab-value {
-      display: block;
-      margin-top: 18px;
-      color: var(--purple-dark, #6B46C1);
-      font: 700 .9rem 'Poppins', sans-serif;
-    }
-
-    /* Agenda: centred compact timeline */
-    .agenda-wrap { max-width: 760px; margin: 0 auto; }
-    .agenda-list { position: relative; padding: 4px 0; }
-    .agenda-list::before {
-      content: "";
-      position: absolute;
-      top: 15px; bottom: 15px; left: 50%;
-      width: 2px;
-      transform: translateX(-50%);
-      background: linear-gradient(#9F7AEA, #ED64A6);
-    }
-    .agenda-item {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      margin: 0 0 17px;
-    }
-    .agenda-item:last-child { margin-bottom: 0; }
-    .agenda-dot {
-      position: absolute;
-      z-index: 2;
-      top: 50%; left: 50%;
-      width: 14px; height: 14px;
-      transform: translate(-50%, -50%);
-      border: 3px solid #fff;
-      border-radius: 50%;
-      background: #9F7AEA;
-      box-shadow: 0 0 0 2px rgba(159,122,234,.28);
-    }
-    .agenda-card {
-      width: calc(50% - 32px);
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 17px;
-      border: 1px solid rgba(159,122,234,.14);
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 4px 15px rgba(0,0,0,.04);
-      text-align: center;
-    }
-    .agenda-item:nth-child(odd) .agenda-card { margin-right: calc(50% + 32px); }
-    .agenda-item:nth-child(even) .agenda-card { margin-left: calc(50% + 32px); }
-    .agenda-card strong { color: var(--text-dark, #252238); font: 700 .92rem 'Poppins', sans-serif; }
-
-    .agenda-note {
-      margin: 28px auto 0;
-      max-width: 620px;
-      text-align: center;
-      color: var(--text-muted, #777487);
-      font-size: .85rem;
-      line-height: 1.7;
-    }
-
     /* CTA */
     .zonal-cta {
       padding: 72px 24px;
@@ -428,188 +276,10 @@
     }
 
   
-/* ==============================
-   DISTRICT TEAM SECTION
-============================== */
-
- .district-team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
-  max-width: 1000px;
-  margin: 60px auto;
-}
-
-.district-team-card {
-  background: #fff;
-  border: 1px solid #eeeaf5;
-  border-top: 4px solid #8b78e6;
-  border-radius: 24px;
-  padding: 36px 20px;
-  min-height: 260px;
-  text-align: center;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
-}
-
-/* First member centred */
-.district-team-card:nth-child(1) {
-  grid-column: 1 / -1;
-  width: min(100%, 340px);
-  justify-self: center;
-}
-
-/* Card accent colours */
-.district-team-card:nth-child(2) { --team-accent: #D76BA7; }
-.district-team-card:nth-child(3) { --team-accent: #6C9BE0; }
-.district-team-card:nth-child(4) { --team-accent: #54B8A5; }
-.district-team-card:nth-child(5) { --team-accent: #E2AE4D; }
-.district-team-card:nth-child(6) { --team-accent: #4199eb; }
-
-/* ==============================
-   PROFILE IMAGES
-============================== */
-
-.district-team-avatar {
-  width: 85px;
-  height: 85px;
-  min-width: 85px;
-  min-height: 85px;
-  flex: 0 0 85px;
-
-  display: grid;
-  place-items: center;
-
-  margin: 8px auto 14px;
-  padding: 0;
-
-  border-radius: 50%;
-  overflow: hidden;
-
-  background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
-  color: #7046C6;
-
-  font: 800 1.25rem 'Poppins', sans-serif;
-  box-shadow: 0 6px 18px rgba(159,122,234,.12);
-}
-
-/* Individual avatar backgrounds */
-.district-team-card:nth-child(2) .district-team-avatar {
-  background: linear-gradient(135deg,#FCE7F3,#F9D8E9);
-  color: #B83E80;
-}
-
-.district-team-card:nth-child(3) .district-team-avatar {
-  background: linear-gradient(135deg,#E4EEFF,#D8E8FF);
-  color: #376DB5;
-}
-
-.district-team-card:nth-child(4) .district-team-avatar {
-  background: linear-gradient(135deg,#DDF7F0,#C8EEE4);
-  color: #25816F;
-}
-
-.district-team-card:nth-child(5) .district-team-avatar {
-  background: linear-gradient(135deg,#FFF3D8,#FCE6B8);
-  color: #9C6B16;
-}
-
-/* Actual member photographs */
-.district-team-avatar img {
-  width: 100% !important;
-  height: 100% !important;
-
-  min-width: 100%;
-  min-height: 100%;
-
-  max-width: none;
-  max-height: none;
-
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  object-position: center;
-
-  border-radius: 50%;
-  display: block;
-}
-
-/* ==============================
-   MEMBER NAMES
-============================== */
-
-.district-team-card h3 {
-  font-size: 1rem;
-  line-height: 1.35;
-  margin: 0 0 7px;
-}
-
-.district-team-card p {
-  font-size: .8rem;
-  line-height: 1.4;
-  margin: 0;
-}
 
 /* ==============================
    MOBILE
 ============================== */
-
-@media (max-width: 768px) {
-
-  .district-team-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .district-team-card,
-  .district-team-card:nth-child(1) {
-    width: 100%;
-    min-height: 200px;
-    padding: 14px 9px;
-  }
-
-  .district-team-card:nth-child(1) {
-    grid-column: 1 / -1;
-    width: min(100%, 300px);
-  }
-
-  .district-team-avatar {
-    width: 75px;
-    height: 75px;
-    min-width: 75px;
-    min-height: 75px;
-    flex-basis: 75px;
-    margin: 6px auto 12px;
-  }
-
-  .district-team-card h3 {
-    font-size: .88rem;
-  }
-
-  .district-team-card p {
-    font-size: .72rem;
-  }
-}
-
-/* ==============================
-   SMALL MOBILE
-============================== */
-
-@media (max-width: 420px) {
-
-  .district-team-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .district-team-card,
-  .district-team-card:nth-child(1),
-  .district-team-card:nth-child(2),
-  .district-team-card:nth-child(3),
-  .district-team-card:nth-child(4),
-  .district-team-card:nth-child(5) {
-    grid-column: 1;
-    width: 100%;
-  }
-
-}
 
 /* ABOUT DROPDOWN */
 
@@ -667,137 +337,6 @@
   transform: rotate(180deg);
 }
 
-/* ==============================
-   AGENDA NUMBERED TIMELINE
-============================== */
-
-.agenda-timeline {
-  max-width: 850px;
-  margin: 40px auto;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Individual agenda row */
-.agenda-item {
-  display: grid;
-  grid-template-columns: 54px 1fr;
-  align-items: center;
-  gap: 18px;
-  position: relative;
-}
-
-/* Vertical connecting line */
-.agenda-item:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 26px;
-  top: 58px;
-  height: calc(100% + 18px);
-  width: 2px;
-  background: linear-gradient(
-    to bottom,
-    #A78BFA,
-    #E9D5FF
-  );
-}
-
-/* Number circle */
-.agenda-number {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #8B5CF6, #D76BA7);
-  color: white;
-  font-size: 1rem;
-  font-weight: 800;
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 5px 15px rgba(139,92,246,.2);
-}
-
-/* Agenda card */
-.agenda-content {
-  background: #fff;
-  border: 1px solid rgba(159,122,234,.15);
-  border-left: 4px solid #9F7AEA;
-  border-radius: 15px;
-  padding: 17px 22px;
-  box-shadow: 0 4px 15px rgba(0,0,0,.04);
-  text-align: left;
-  transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.agenda-content:hover {
-  transform: translateX(5px);
-  box-shadow: 0 8px 22px rgba(159,122,234,.12);
-}
-
-/* Time */
-.agenda-time {
-  display: block;
-  color: #9564DC;
-  font-size: .82rem;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-
-/* Activity */
-.agenda-content h3 {
-  color: #202033;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .agenda-timeline {
-    margin: 25px 12px;
-    gap: 14px;
-  }
-
-  .agenda-item {
-    grid-template-columns: 42px 1fr;
-    gap: 12px;
-  }
-
-  .agenda-number {
-    width: 40px;
-    height: 40px;
-    font-size: .85rem;
-  }
-
-  .agenda-item:not(:last-child)::after {
-    left: 19px;
-    top: 45px;
-    height: calc(100% + 14px);
-  }
-
-  .agenda-content {
-    padding: 13px 14px;
-  }
-
-  .agenda-content h3 {
-    font-size: .88rem;
-  }
-
-  .agenda-time {
-    font-size: .75rem;
-  }
-}
-
-.price {
-    font-size: 36px;
-    font-weight: 800;
-    color: #7650D8;
-}
 
 /* =========================================
    HERO: TWO-COLUMN LAYOUT WITH PHOTO
@@ -897,43 +436,6 @@
   letter-spacing: .06em;
 }
 
-
-/* Registration open message */
-.registration-open-message {
-  margin-top: 32px;
-}
-
-.registration-open-message p {
-  color: #fff;
-  font-size: 24px;
-  font-weight: 700;
-  margin: 0 0 22px;
-}
-
-/* Keep both buttons adjacent in the same row */
-.registration-open-message .zonal-hero-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin: 0;
-}
-
-.registration-open-message .zonal-hero-actions .btn {
-  margin: 0;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-  .registration-open-message .zonal-hero-actions {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-  }
-}
-
 /* Responsive */
 
 @media (max-width: 900px) {
@@ -980,45 +482,6 @@
     font-size: .76rem;
   }
 }
-
-/* Registration open: keep both buttons in one row */
-.registration-open-actions {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-  gap: 20px;
-  margin-top: 24px;
-  width: 100%;
-}
-
-.registration-open-actions .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  margin: 0 !important;
-}
-
-/* Hide registration message until countdown finishes */
-.registration-open-message[hidden],
-.registration-countdown[hidden] {
-  display: none !important;
-}
-
-/* Mobile layout */
-@media (max-width: 600px) {
-  .registration-open-actions {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-}
-.registration-countdown .zonal-hero-actions {
-    margin-top: 24px;
-}
-
 
 /* =========================================
    AURELIA HERO PHOTO CARD
@@ -1131,24 +594,6 @@
         order: 1;
     }
 
-    /* Keep the countdown separate from the poster */
-    .registration-countdown {
-        position: relative;
-        margin: 24px 0 28px;
-        width: 100%;
-    }
-
-    .countdown-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-    }
-
-    .countdown-unit {
-        min-width: 0;
-    }
-
     /* Keep About the Event visible before the poster */
     .zonal-hero-actions {
         display: flex !important;
@@ -1182,97 +627,454 @@
     }
 }
 
-/* Team grid */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  max-width: 800px;
-  margin: 40px auto;
+/* GOOGLE DRIVE GALLERY */
+
+.drive-gallery-section {
+    width: 100%;
+    padding: 40px 5%;
+    background: #f8f7fc;
 }
 
-.team-card {
+.drive-gallery-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.drive-gallery-container iframe {
+    display: block;
+    width: 100%;
+    min-height: 900px;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .drive-gallery-section {
+        padding: 20px 12px;
+    }
+
+    .drive-gallery-container iframe {
+        min-height: 700px;
+    }
+}
+
+/* =========================================
+   AURELIA PHOTO GALLERY
+========================================= */
+
+.aurelia-gallery-section {
+    width: 100%;
+    padding: 65px 5%;
+    background: #f8f7fc;
+}
+
+.aurelia-gallery-inner {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.aurelia-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.aurelia-gallery-heading h2 {
+    margin: 10px 0;
+    font: 800 clamp(2rem, 4vw, 2.8rem) 'Poppins', sans-serif;
+    color: #252238;
+}
+
+.aurelia-gallery-heading .grad {
+    background: linear-gradient(135deg, #9F7AEA, #ED64A6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.aurelia-gallery-heading p {
+    color: #777487;
+}
+
+.gallery-toolbar {
     display: flex;
-    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+    color: #777487;
+    font-size: .85rem;
+}
+
+/* Photo grid */
+
+.aurelia-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.aurelia-photo-card {
+    position: relative;
+    overflow: visible;
+    min-width: 0;
+    border-radius: 13px;
+    background: white;
+    border: 1px solid #eeeaf5;
+    box-shadow: 0 4px 15px rgba(0,0,0,.045);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.aurelia-photo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.09);
+}
+
+.aurelia-photo-preview {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 13px 13px 0 0;
+    overflow: hidden;
+    background: #eeeaf5;
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+}
+
+.aurelia-photo-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.aurelia-photo-card:hover .aurelia-photo-preview img {
+    transform: scale(1.035);
+}
+
+.aurelia-photo-details {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+}
+
+.aurelia-photo-name {
+    min-width: 0;
+    overflow: hidden;
+    color: #29243b;
+    font: 600 .83rem 'Inter', sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gallery-menu-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.gallery-menu-button {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #555267;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.gallery-menu-button:hover {
+    background: #f1edfa;
+}
+
+.gallery-menu {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    right: 0;
+    bottom: 38px;
+    min-width: 155px;
+    padding: 6px;
+    border: 1px solid #eeeaf5;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,.14);
+}
+
+.gallery-menu.open {
+    display: block;
+}
+
+.gallery-menu a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 7px;
+    color: #29243b;
+    font-size: .84rem;
+    text-decoration: none;
+}
+
+.gallery-menu a:hover {
+    background: #f5f0ff;
+    color: #8055d6;
+}
+
+.gallery-loading,
+.gallery-error {
+    padding: 50px 15px;
+    text-align: center;
+    color: #777487;
+}
+
+.gallery-error {
+    color: #c0395b;
+}
+
+/* =========================================
+   LOAD MORE PHOTOS
+========================================= */
+
+.gallery-load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.gallery-load-more {
+    border: 1px solid rgba(159,122,234,.25);
+    border-radius: 999px;
+    padding: 13px 25px;
+    background: white;
+    color: #7046C6;
+    font: 600 .88rem 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(0,0,0,.06);
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+.gallery-load-more:hover {
+    transform: translateY(-2px);
+    background: #F7F2FF;
+    box-shadow: 0 8px 24px rgba(112,70,198,.14);
+}
+
+.gallery-menu-button {
+    display: grid;
+    place-items: center;
+}
+
+.gallery-menu a {
+    cursor: pointer;
+}
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+.aurelia-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 13, 25, .97);
     align-items: center;
     justify-content: center;
-    text-align: center;
-
-    padding: 24px 18px;
-    min-height: 220px;
-
-    border-radius: 22px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
-.team-card img {
-    width: 95px;
-    height: 95px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 0 auto 12px;
+.aurelia-lightbox.open {
+    display: flex;
 }
 
-.team-card h3 {
-    font-size: 18px;
-    margin: 0 0 8px;
+.lightbox-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 25px;
+    background: rgba(0,0,0,.35);
+    color: white;
 }
 
-.team-card p {
-    font-size: 15px;
-    margin: 0;
+#lightboxFileName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-/* First two cards centered */
-.row-single {
-  grid-column: 1 / -1;
-  width: 45%;
-  justify-self: center;
-}
-.team-card:not(.row-single) {
-    width: 95%;
-    box-sizing: border-box;
+.lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-/* 1. District Rotaract Chair */
-.team-card:nth-child(1) {
-    border-top: 4px solid #9575CD;
+.lightbox-actions a,
+.lightbox-actions button {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
 }
 
-/* 2. District Rotaract Representative */
-.team-card:nth-child(2) {
-    border-top: 4px solid #F062A6;
+.lightbox-actions button {
+    border: 0;
+    background: transparent;
+    font-size: 25px;
+    cursor: pointer;
 }
 
-/* 3. District Secretary – General */
-.team-card:nth-child(3) {
-    border-top: 4px solid #42A5F5;
+.lightbox-image-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    height: 85%;
 }
 
-/* 4. District Secretary – Avenues */
-.team-card:nth-child(4) {
-    border-top: 4px solid #26A69A;
+.lightbox-image-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
 }
 
-/* 5. Zone Rotaract Representative */
-.team-card:nth-child(5) {
-    border-top: 4px solid #eab15c;
+.lightbox-nav {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 55px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,.15);
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
 }
 
-/* 6. Zone Rotaract Secretary */
-.team-card:nth-child(6) {
-    border-top: 4px solid #e86b69;
+.lightbox-prev {
+    left: 20px;
 }
-/* Mobile layout */
+
+.lightbox-next {
+    right: 20px;
+}
+
 @media (max-width: 650px) {
-  .team-grid {
-    grid-template-columns: 1fr;
-    padding: 0 16px;
-  }
 
-  .row-single {
-    width: 100%;
-  }
+    .lightbox-header {
+        padding: 14px 15px;
+    }
+
+    #lightboxFileName {
+        max-width: 55%;
+        font-size: .78rem;
+    }
+
+    .lightbox-actions {
+        gap: 10px;
+    }
+
+    .lightbox-actions a {
+        font-size: .78rem;
+    }
+
+    .lightbox-actions button {
+        font-size: 22px;
+    }
+
+    .lightbox-image-wrap {
+        width: 90%;
+        height: 78%;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 48px;
+        font-size: 30px;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+}
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .aurelia-photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .aurelia-gallery-section {
+        padding: 45px 15px;
+    }
+
+    .aurelia-photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .aurelia-photo-details {
+        padding: 8px;
+    }
+
+    .aurelia-photo-name {
+        font-size: .72rem;
+    }
+
+    .lightbox-header {
+        padding: 14px;
+    }
+
+    .lightbox-image-wrap {
+        width: 95%;
+        height: 75%;
+    }
+
+    .lightbox-prev {
+        left: 5px;
+    }
+
+    .lightbox-next {
+        right: 5px;
+    }
+}
+
+.gallery-load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 35px auto 10px;
+}
+
+.gallery-load-more {
+    padding: 13px 28px;
+    border: 1px solid rgba(159,122,234,.25);
+    border-radius: 999px;
+    background: white;
+    color: #7046C6;
+    font: 600 .9rem 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.gallery-load-more:hover {
+    background: #F7F2FF;
+    transform: translateY(-2px);
 }
   </style>
 </head>
@@ -1329,7 +1131,7 @@
   <!-- Hero -->
 
 
-<section class="zonal-hero" id="top">
+<section class="zonal-hero" id="top" style:"align=center">
   <div class="zonal-hero-inner">
 
     <!-- LEFT SIDE -->
@@ -1345,270 +1147,73 @@
       </h1>
 
       <p class="zonal-hero-description">
-        A Zonal Meet in Rotaract is a gathering of Rotaractors
-        from different clubs within a particular zone, aimed at bringing
-        members together to connect, collaborate, recognise the clubs
-        and celebrate the spirit of Rotaract. It provides a platform to
-        share ideas, exchange experiences, participate in fun activities,
-        build friendships and strengthen bonds between clubs. More than
-        just an event, a Zonal Meet is an opportunity to experience
-        fellowship, teamwork, and the true essence of Rotaract.
+        A big thank you to everyone who made this Zonal Meet a success! Your presence, enthusiasm, and support made the event truly special. Grateful to all the clubs, Rotaractors, and volunteers who came together to make it a memorable experience. Here's to more such wonderful moments together!
       </p>
 
-      <!-- COUNTDOWN: visible before registration opens -->
-     <!-- BEFORE REGISTRATION OPENS -->
-<div class="registration-countdown" id="registrationCountdown">
-
-  <div class="countdown-heading">Slab 3 registration opens in</div>
-
-  <div class="countdown-grid">
-    <div class="countdown-unit">
-      <strong id="countDays">00</strong>
-      <span>Days</span>
-    </div>
-
-    <div class="countdown-unit">
-      <strong id="countHours">00</strong>
-      <span>Hours</span>
-    </div>
-
-    <div class="countdown-unit">
-      <strong id="countMinutes">00</strong>
-      <span>Minutes</span>
-    </div>
-
-    <div class="countdown-unit">
-      <strong id="countSeconds">00</strong>
-      <span>Seconds</span>
-    </div>
-  </div>
-
-  <div class="zonal-hero-actions">
-    <a href="#overview" class="btn btn-ghost-white">
-      About the Event
-    </a>
-  </div>
-
 </div>
-
-
-<!-- AFTER REGISTRATION OPENS -->
-<div class="registration-open-message" id="registrationOpen" hidden>
-
-  <p>Slab 3 Registration is now open!</p>
-
-  <div class="registration-open-actions">
-
-    <a
-      href="https://rzp.io/rzp/e1XGxuy"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-primary">
-      Register Now →
-    </a>
-
-    <a href="#overview" class="btn btn-ghost-white">
-      About the Event
-    </a>
-
-  </div>
-
-</div>
-
-<div class="zonal-host-line">
-  Hosted by <strong>Rotaract Club of Hyderabad East</strong>
-</div>
-</div>
-    <!-- RIGHT SIDE PHOTO -->
-    <!-- RIGHT SIDE IMAGE SLIDESHOW -->
-<div class="zonal-hero-photo">
-
-  <div class="zonal-slideshow" id="zonalSlideshow">
-
-    <img
-      src="aurelia-logo.png"
-      alt="Aurelia Zonal Rotaract Meet Kakatiya"
-      class="zonal-slide active">
-
-    <img
-      src="lucky-number-gift.png"
-      alt="Lucky Number Gift"
-      class="zonal-slide">
-
-    <img
-      src="best-dressed-award.png"
-      alt="Best Dressed Award"
-      class="zonal-slide">
-
-    <img
-      src="performances-award.png"
-      alt="Performances Award"
-      class="zonal-slide">
-
-    <img
-      src="ManojBSR.jpeg"
-      alt="Manoj BSR Jamming"
-      class="zonal-slide">
-
-    <img
-      src="blacktheme.jpeg"
-      alt="Theme - Black"
-      class="zonal-slide">
-
-    <img
-      src="photobooth.jpeg"
-      alt="Photo Booth"
-      class="zonal-slide">
-
-  </div>
-
-  <div class="zonal-photo-caption">
-    <strong>AURELIA · Kakatiya</strong>
-    <span>District 3150</span>
-  </div>
-
-</div>
-
   </div>
 </section>
 
-  <!-- Section navigation -->
-  <div class="zonal-nav-wrap">
-    <nav class="zonal-nav" aria-label="Zonal Meet sections">
-      <a href="#overview" class="active">Overview</a>
-      <!-- <a href="#clubs">Clubs</a> -->
-      <a href="#slabs">Slabs</a>
-     <!-- <a href="#agenda">Agenda</a>  -->
-    </nav>
-  </div>
+<!-- AURELIA PHOTO GALLERY -->
+<section class="aurelia-gallery-section" id="aureliaGallery">
 
-  <!-- Overview -->
-  <section class="zonal-section white" id="overview">
-    <div class="zonal-inner">
-      <div class="zonal-heading">
-        <span class="section-label">The Gathering</span>
-        <h2>Event <span class="grad">Overview</span></h2>
-        <p>A day to come together, connect and strengthen fellowship across Kakatiya Zone.</p>
-      </div>
+    <div class="aurelia-gallery-inner">
 
-      <p class="zonal-about">
-        This Zonal Meet is not just about recognising and celebrating clubs for their exceptional projects and contributions in the first quarter; it is a day dedicated to creating memories, strengthening bonds, and celebrating the true spirit of Rotaract. From a well-dressed day centred around an exciting theme to electrifying performances, laughter, and the coming together of friendships, every moment is designed to make the experience special. It is not just also a token of appreciation from the District to its clubs, acknowledging their dedication and efforts but also the ZRR’s vision and efforts to give every Rotaractor an unforgettable experience, bringing everyone together to celebrate not just achievements, but the joy of fellowship, unity, and the beautiful spirit of Rotaract.
-      </p>
+        <div class="aurelia-gallery-heading">
+            <span class="section-label">AURELIA · KAKATIYA</span>
+            <h2>Event <span class="grad">Memories</span></h2>
+            <p>Relive the moments, memories and celebrations of AURELIA.</p>
+        </div>
 
-      <div class="zonal-overview-grid">
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">📍</div>
-          <small>Venue</small>
-          <strong>G. Pulla Reddy College of Pharmacy, Mehdipatnam</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🗓️</div>
-          <small>Date & Time</small>
-          <strong>29 November <br> 8:00 AM</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🤝</div>
-          <small>Experience</small>
-          <strong>Fellowship</strong>
-        </article>
-        <article class="zonal-info-card">
-          <div class="zonal-info-icon" aria-hidden="true">🙌</div>
-          <small>Who can join?</small>
-          <strong>Rotaractors</strong>
-        </article>
-      </div>
-    </div>
-  </section>
+        <div class="gallery-toolbar">
+            <span id="galleryPhotoCount">Loading photos...</span>
+        </div>
 
-  <!-- DISTRICT TEAM -->
-<section class="zonal-section white" id="district-team">
+        <div class="aurelia-photo-grid" id="aureliaPhotoGrid"></div>
 
-  <div class="zonal-inner">
+        <div class="gallery-loading" id="galleryLoading">
+            Loading your memories...
+        </div>
 
-    <div class="zonal-heading">
-      <span class="section-label">District 3150</span>
-      <h2>District <span class="grad">Team</span></h2>
-      <p>Meet the district and Kakatiya Zone leaders.</p>
+        <div class="gallery-error" id="galleryError" hidden>
+            Unable to load photos. Please try again later.
+        </div>
+
     </div>
 
-  <div class="team-grid">
-
-    <!-- Row 1 -->
-    <div class="team-card row-single">
-      <img src="images/drcc.png" alt="Dr. G S S Prakash">
-      <h3>Rtn. Dr. G S S Prakash</h3>
-      <p>District Rotaract Chair</p>
-    </div>
-    
-
-    <!-- Row 2 -->
-    <div class="team-card row-single">
-      <img src="images/sudheeshna.jpeg" alt="Sudheeshna Muthyapu">
-      <h3>Rtr. Sudheeshna Muthyapu</h3>
-      <p>District Rotaract Representative</p>
-    </div>
-
-    <!-- Row 3 -->
-    <div class="team-card">
-      <img src="images/bharath.jpeg" alt="Bharath Teja">
-      <h3>Rtr. Bharath Teja</h3>
-      <p>District Secretary – General</p>
-    </div>
-
-    <div class="team-card">
-      <img src="images/pranay.jpeg" alt="Sai Pranay">
-      <h3>Rtr. Sai Pranay</h3>
-      <p>District Secretary – Avenues</p>
-    </div>
-
-    <!-- Row 4 -->
-    <div class="team-card">
-      <img src="images/nandini.jpeg" alt="Nandini Mulley">
-      <h3>Rtr. Nandini Mulley</h3>
-      <p>Zone Rotaract Representative – Kakatiya</p>
-    </div>
-
-    <div class="team-card">
-      <img src="images/mohan.jpg" alt="Mohan Sai Bharath">
-      <h3>Rtr. Mohan Sai Bharath</h3>
-      <p>Zone Rotaract Secretary – Kakatiya</p>
-    </div>
-
-  </div>
 </section>
 
 
-  <!-- Slabs -->
-  <section class="zonal-section white" id="slabs">
-    <div class="zonal-inner">
-      <div class="zonal-heading">
-        <span class="section-label">Registration</span>
-        <h2>Registration <span class="grad">Slabs</span></h2>
-        <p>Choose the registration window that works for you.</p>
-      </div>
+<!-- IMAGE PREVIEW LIGHTBOX -->
+<div class="aurelia-lightbox" id="aureliaLightbox" aria-hidden="true">
 
-      <div class="slab-grid">
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">01</div>
-          <h3>Slab 1</h3>
-          <p>Only for first 200 registrations</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹199</span>
-        </article>
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">02</div>
-          <h3>Slab 2</h3>
-          <p>Next 80 registrations</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹299</span>
-        </article>
-        <article class="zonal-slab-card">
-          <div class="zonal-slab-number">03</div>
-          <h3>Slab 3</h3>
-          <p>Final registration slab</p>
-          <span class="slab-value" style="font-size: 36px; font-weight: 800; color: #7650D8;">₹399</span>
-        </article>
-      </div>
+    <div class="lightbox-header">
+        <span id="lightboxFileName"></span>
+
+        <div class="lightbox-actions">
+            <a id="lightboxDownload" href="#" target="_blank">
+                Download ↓
+            </a>
+
+            <button type="button" id="lightboxClose" aria-label="Close">
+                ✕
+            </button>
+        </div>
     </div>
-  </section>
+
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+        ‹
+    </button>
+
+    <div class="lightbox-image-wrap">
+        <img id="lightboxImage" src="" alt="Event photo">
+    </div>
+
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">
+        ›
+    </button>
+
+</div>
 
 </main>
 
@@ -1644,168 +1249,415 @@
   </div>
 </footer>
 
+
+
 <script>
-  // Main navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
+const API_BASE = "/api";
 
-  // Mobile menu
-  const hamburger = document.getElementById('hamburger');
-  const navMobile = document.getElementById('navMobile');
+let galleryImages = [];
+let currentImageIndex = 0;
 
-  if (hamburger && navMobile) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = navMobile.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', String(isOpen));
-      const spans = hamburger.querySelectorAll('span');
-      if (isOpen) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
-      } else {
-        spans.forEach(span => { span.style.transform = ''; span.style.opacity = ''; });
-      }
-    });
+const INITIAL_PHOTOS = 12;
+const PHOTOS_PER_BATCH = 24;
 
-    navMobile.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navMobile.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        hamburger.querySelectorAll('span').forEach(span => {
-          span.style.transform = '';
-          span.style.opacity = '';
-        });
-      });
-    });
-  }
+let visiblePhotoCount = INITIAL_PHOTOS;
 
-  // Search the Kakatiya clubs table by club name or ID
-  const clubSearch = document.getElementById('clubSearch');
-  const clubsTableBody = document.getElementById('clubsTableBody');
-  const clubsEmpty = document.getElementById('clubsEmpty');
+const photoGrid =
+    document.getElementById("aureliaPhotoGrid");
 
-  if (clubSearch && clubsTableBody) {
-    clubSearch.addEventListener('input', () => {
-      const query = clubSearch.value.trim().toLowerCase();
-      let visibleCount = 0;
+const photoCount =
+    document.getElementById("galleryPhotoCount");
 
-      Array.from(clubsTableBody.rows).forEach(row => {
-        const matches = row.textContent.toLowerCase().includes(query);
-        row.hidden = !matches;
-        if (matches) visibleCount++;
-      });
+const loadingMessage =
+    document.getElementById("galleryLoading");
 
-      clubsEmpty.hidden = visibleCount !== 0;
-    });
-  }
+const errorMessage =
+    document.getElementById("galleryError");
 
-  // Active section state for the sticky section navigation
-  const sectionLinks = Array.from(document.querySelectorAll('.zonal-nav a'));
-  const sections = sectionLinks
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+const lightbox =
+    document.getElementById("aureliaLightbox");
 
-  function updateActiveSection() {
-    const offset = (navbar ? navbar.offsetHeight : 0) +
-                   (document.querySelector('.zonal-nav-wrap')?.offsetHeight || 0) + 35;
-    let activeSection = sections[0];
+const lightboxImage =
+    document.getElementById("lightboxImage");
 
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= offset) activeSection = section;
-    });
+const lightboxFileName =
+    document.getElementById("lightboxFileName");
 
-    if (activeSection) {
-      sectionLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + activeSection.id);
-      });
+const lightboxDownload =
+    document.getElementById("lightboxDownload");
+
+
+/* LOAD PHOTO LIST */
+
+async function loadAureliaGallery() {
+    try {
+        const response = await fetch(
+            `${API_BASE}/gallery-list.php`,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Gallery request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.success || !Array.isArray(data.images)) {
+            throw new Error("Invalid gallery response");
+        }
+
+        galleryImages = data.images;
+
+        photoCount.textContent =
+            `${data.total} photos`;
+
+        loadingMessage.hidden = true;
+
+        visiblePhotoCount = Math.min(
+            INITIAL_PHOTOS,
+            galleryImages.length
+        );
+
+        renderGallery();
+
+    } catch (error) {
+        console.error("Gallery error:", error);
+
+        loadingMessage.hidden = true;
+        errorMessage.hidden = false;
     }
-  }
-
-  window.addEventListener('scroll', updateActiveSection, { passive: true });
-  window.addEventListener('resize', updateActiveSection);
-  updateActiveSection();
+}
 
 
-/* =========================================
-   REGISTRATION COUNTDOWN
-========================================= */
+/* RENDER PHOTO CARDS */
 
-document.addEventListener("DOMContentLoaded", function () {
+function renderGallery() {
+    photoGrid.innerHTML = "";
 
-    // Set the registration opening time in IST
-    const registrationStart = new Date("2026-11-17T12:00:00+05:30").getTime();
+    const photosToShow =
+        galleryImages.slice(0, visiblePhotoCount);
 
-    const countdown = document.getElementById("registrationCountdown");
-    const registrationOpen = document.getElementById("registrationOpen");
+    photosToShow.forEach((photo, index) => {
 
-    const daysElement = document.getElementById("countDays");
-    const hoursElement = document.getElementById("countHours");
-    const minutesElement = document.getElementById("countMinutes");
-    const secondsElement = document.getElementById("countSeconds");
+        const card = document.createElement("div");
+        card.className = "aurelia-photo-card";
 
-    if (
-        !countdown || !registrationOpen ||
-        !daysElement || !hoursElement ||
-        !minutesElement || !secondsElement
-    ) {
-        console.error("Countdown elements are missing from the page.");
+        const preview = document.createElement("div");
+        preview.className = "aurelia-photo-preview";
+
+        const image = document.createElement("img");
+
+        image.src = photo.thumbnail;
+        image.alt = photo.name;
+        image.loading = index < 4 ? "eager" : "lazy";
+        image.decoding = "async";
+
+        if (index < 4) {
+            image.fetchPriority = "high";
+        }
+
+        image.addEventListener("click", () => {
+            openLightbox(index);
+        });
+
+        preview.appendChild(image);
+
+        const details = document.createElement("div");
+        details.className = "aurelia-photo-details";
+
+        const fileName = document.createElement("span");
+        fileName.className = "aurelia-photo-name";
+        fileName.textContent = photo.name;
+
+        const menuWrap = document.createElement("div");
+        menuWrap.className = "gallery-menu-wrap";
+
+        const menuButton = document.createElement("button");
+        menuButton.type = "button";
+        menuButton.className = "gallery-menu-button";
+        menuButton.textContent = "⋮";
+        menuButton.setAttribute("aria-label", "Photo options");
+
+        const menu = document.createElement("div");
+        menu.className = "gallery-menu";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = photo.download;
+        downloadLink.textContent = "Download";
+        downloadLink.setAttribute("download", photo.name);
+
+        menu.appendChild(downloadLink);
+
+        menuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            document
+                .querySelectorAll(".gallery-menu.open")
+                .forEach(openMenu => {
+                    if (openMenu !== menu) {
+                        openMenu.classList.remove("open");
+                    }
+                });
+
+            menu.classList.toggle("open");
+        });
+
+        menuWrap.append(menuButton, menu);
+
+        details.append(fileName, menuWrap);
+
+        card.append(preview, details);
+
+        photoGrid.appendChild(card);
+    });
+
+    updateLoadMoreButton();
+}
+
+
+/* LOAD MORE */
+
+function updateLoadMoreButton() {
+
+    let wrapper =
+        document.getElementById("galleryLoadMoreWrap");
+
+    if (!wrapper) {
+        wrapper = document.createElement("div");
+        wrapper.id = "galleryLoadMoreWrap";
+        wrapper.className = "gallery-load-more-wrap";
+
+        photoGrid.parentNode.appendChild(wrapper);
+    }
+
+    wrapper.innerHTML = "";
+
+    if (visiblePhotoCount >= galleryImages.length) {
         return;
     }
 
-    function updateRegistrationCountdown() {
+    const button = document.createElement("button");
 
-        const difference = registrationStart - Date.now();
+    button.type = "button";
+    button.className = "gallery-load-more";
 
-        if (difference <= 0) {
-            countdown.hidden = true;
-            registrationOpen.hidden = false;
-            return;
-        }
+    button.textContent =
+        `Load More Photos (${Math.min(
+            PHOTOS_PER_BATCH,
+            galleryImages.length - visiblePhotoCount
+        )})`;
 
-        countdown.hidden = false;
-        registrationOpen.hidden = true;
+    button.addEventListener("click", () => {
 
-        const days = Math.floor(difference / 86400000);
-        const hours = Math.floor((difference % 86400000) / 3600000);
-        const minutes = Math.floor((difference % 3600000) / 60000);
-        const seconds = Math.floor((difference % 60000) / 1000);
+        const oldCount = visiblePhotoCount;
 
-        daysElement.textContent = String(days).padStart(2, "0");
-        hoursElement.textContent = String(hours).padStart(2, "0");
-        minutesElement.textContent = String(minutes).padStart(2, "0");
-        secondsElement.textContent = String(seconds).padStart(2, "0");
+        visiblePhotoCount = Math.min(
+            visiblePhotoCount + PHOTOS_PER_BATCH,
+            galleryImages.length
+        );
+
+        // Append only the new cards.
+        appendNewPhotos(oldCount, visiblePhotoCount);
+
+        updateLoadMoreButton();
+    });
+
+    wrapper.appendChild(button);
+}
+
+
+/* APPEND ONLY NEW PHOTOS */
+
+function appendNewPhotos(start, end) {
+
+    for (let index = start; index < end; index++) {
+
+        const photo = galleryImages[index];
+
+        const card = document.createElement("div");
+        card.className = "aurelia-photo-card";
+
+        const preview = document.createElement("div");
+        preview.className = "aurelia-photo-preview";
+
+        const image = document.createElement("img");
+
+        image.src = photo.thumbnail;
+        image.alt = photo.name;
+        image.loading = "lazy";
+        image.decoding = "async";
+
+        image.addEventListener("click", () => {
+            openLightbox(index);
+        });
+
+        preview.appendChild(image);
+
+        const details = document.createElement("div");
+        details.className = "aurelia-photo-details";
+
+        const fileName = document.createElement("span");
+        fileName.className = "aurelia-photo-name";
+        fileName.textContent = photo.name;
+
+        const menuWrap = document.createElement("div");
+        menuWrap.className = "gallery-menu-wrap";
+
+        const menuButton = document.createElement("button");
+        menuButton.type = "button";
+        menuButton.className = "gallery-menu-button";
+        menuButton.textContent = "⋮";
+        menuButton.setAttribute("aria-label", "Photo options");
+
+        const menu = document.createElement("div");
+        menu.className = "gallery-menu";
+
+        const downloadLink = document.createElement("a");
+        downloadLink.href = photo.download;
+        downloadLink.textContent = "Download";
+        downloadLink.setAttribute("download", photo.name);
+
+        menu.appendChild(downloadLink);
+
+        menuButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            document
+                .querySelectorAll(".gallery-menu.open")
+                .forEach(openMenu => {
+                    if (openMenu !== menu) {
+                        openMenu.classList.remove("open");
+                    }
+                });
+
+            menu.classList.toggle("open");
+        });
+
+        menuWrap.append(menuButton, menu);
+        details.append(fileName, menuWrap);
+
+        card.append(preview, details);
+        photoGrid.appendChild(card);
     }
+}
 
-    updateRegistrationCountdown();
 
-    setInterval(updateRegistrationCountdown, 1000);
+/* IMAGE PREVIEW */
 
+function openLightbox(index) {
+
+    currentImageIndex = index;
+
+    updateLightbox();
+
+    lightbox.classList.add("open");
+
+    lightbox.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function updateLightbox() {
+
+    const photo = galleryImages[currentImageIndex];
+
+    if (!photo) return;
+
+    lightboxImage.src = photo.preview;
+    lightboxImage.alt = photo.name;
+
+    lightboxFileName.textContent = photo.name;
+
+    lightboxDownload.href = photo.download;
+
+    lightboxDownload.setAttribute(
+        "download",
+        photo.name
+    );
+}
+
+
+function closeLightbox() {
+
+    lightbox.classList.remove("open");
+
+    lightbox.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    lightboxImage.removeAttribute("src");
+}
+
+
+/* NEXT / PREVIOUS */
+
+function showNextImage() {
+
+    if (!galleryImages.length) return;
+
+    currentImageIndex =
+        (currentImageIndex + 1) % galleryImages.length;
+
+    updateLightbox();
+}
+
+
+function showPreviousImage() {
+
+    if (!galleryImages.length) return;
+
+    currentImageIndex =
+        (currentImageIndex - 1 + galleryImages.length) %
+        galleryImages.length;
+
+    updateLightbox();
+}
+
+
+/* CONTROLS */
+
+document.getElementById("lightboxClose")
+    .addEventListener("click", closeLightbox);
+
+document.getElementById("lightboxNext")
+    .addEventListener("click", showNextImage);
+
+document.getElementById("lightboxPrev")
+    .addEventListener("click", showPreviousImage);
+
+document.addEventListener("click", () => {
+    document
+        .querySelectorAll(".gallery-menu.open")
+        .forEach(menu => menu.classList.remove("open"));
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-
-  const slides = document.querySelectorAll(".zonal-slide");
-
-  if (!slides.length) return;
-
-  let currentSlide = 0;
-
-  function showNextSlide() {
-
-    slides[currentSlide].classList.remove("active");
-
-    currentSlide = (currentSlide + 1) % slides.length;
-
-    slides[currentSlide].classList.add("active");
-  }
-
-  // Change image every 4 seconds
-  setInterval(showNextSlide, 4000);
-
+lightbox.addEventListener("click", event => {
+    if (
+        event.target === lightbox ||
+        event.target.classList.contains("lightbox-image-wrap")
+    ) {
+        closeLightbox();
+    }
 });
+
+document.addEventListener("keydown", event => {
+
+    if (!lightbox.classList.contains("open")) return;
+
+    if (event.key === "Escape") closeLightbox();
+
+    if (event.key === "ArrowRight") showNextImage();
+
+    if (event.key === "ArrowLeft") showPreviousImage();
+});
+
+
+/* START */
+
+loadAureliaGallery();
 
 </script>
+
 </body>
 </html>
